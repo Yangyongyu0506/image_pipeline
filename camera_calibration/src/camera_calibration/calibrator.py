@@ -99,6 +99,12 @@ class ChessboardInfo():
                 self.charuco_board = cv2.aruco.CharucoBoard_create(
                     self.n_cols, self.n_rows, self.dim, self.marker_size, self.aruco_dict)
 
+    def charuco_chessboard_corners(self):
+        """Return board corners using the API available in this OpenCV version."""
+        if hasattr(self.charuco_board, 'getChessboardCorners'):
+            return self.charuco_board.getChessboardCorners()
+        return self.charuco_board.chessboardCorners
+
 
 # Make all private!!!!!
 def lmin(seq1, seq2):
@@ -534,7 +540,7 @@ class Calibrator():
 
     def mk_object_points(self, boards, use_board_size=False):
         if self.pattern == Patterns.ChArUco:
-            opts = [board.charuco_board.chessboardCorners for board in boards]
+            opts = [board.charuco_chessboard_corners() for board in boards]
             return opts
         opts = []
         for b in boards:
